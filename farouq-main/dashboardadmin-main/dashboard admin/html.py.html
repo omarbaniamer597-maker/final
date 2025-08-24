@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة التحكم - Red Sea Sun Energy{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">القائمة الرئيسية</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="{{ url_for('dashboard') }}" class="list-group-item list-group-item-action active">
+                    <i class="fas fa-tachometer-alt me-2"></i> لوحة التحكم
+                </a>
+                {% if session.role == 'admin' %}
+                <a href="{{ url_for('user_data') }}" class="list-group-item list-group-item-action">
+                    <i class="fas fa-users me-2"></i> إدارة المستخدمين
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-tasks me-2"></i> المهام
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-cog me-2"></i> الإعدادات
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        <div class="row">
+            <div class="col-12">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2>مرحباً، {{ user.name }}!</h2>
+                        <p class="lead">لوحة تحكم نظام إدارة Red Sea Sun Energy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if session.role == 'admin' %}
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-white bg-primary mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">المستخدمون</h5>
+                        <p class="card-text display-4">24</p>
+                        <a href="{{ url_for('user_data') }}" class="text-white">عرض التفاصيل <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-success mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">الوثائق المكتملة</h5>
+                        <p class="card-text display-4">156</p>
+                        <a href="{{ url_for('user_data') }}" class="text-white">عرض التفاصيل <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-warning mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">المهام النشطة</h5>
+                        <p class="card-text display-4">8</p>
+                        <a href="#" class="text-white">عرض التفاصيل <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">النشاط الحديث</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <span>تم تسجيل الدخول بنجاح</span>
+                                    <small class="text-muted">منذ 2 دقيقة</small>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <span>تم تحديث حالة الوثيقة #7 للمستخدم أحمد</span>
+                                    <small class="text-muted">منذ 5 دقائق</small>
+                                </div>
+                            </div>
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <span>تم إضافة مستخدم جديد: سارة</span>
+                                    <small class="text-muted">منذ 15 دقيقة</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

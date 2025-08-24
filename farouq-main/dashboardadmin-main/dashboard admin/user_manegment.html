@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Document Management System</title>
+    <link rel="stylesheet" href="css/user.css">
+    <link rel="icon" type="image/x-icon" href="assets/images/logo_icon.ico">
+</head>
+<body>
+    <div class="container">
+        <h1>📄 Document Management</h1>
+        
+
+        <div class="add-user-section">
+            <h2>➕ Add New User</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <div class="form-group">
+                    <label for="firstName">First Name:</label>
+                    <input type="text" id="firstName" placeholder="Enter first name" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name:</label>
+                    <input type="text" id="lastName" placeholder="Enter last name" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address:</label>
+                    <input type="text" id="address" placeholder="Enter address" required>
+                </div>
+                <div class="form-group">
+                    <label for="systemSize">Solar System Size (kW):</label>
+                    <input type="number" id="systemSize" placeholder="Enter system size" required>
+                </div>
+                <div class="form-group">
+                    <label for="systemPrice">System Price ($):</label>
+                    <input type="number" id="systemPrice" placeholder="Enter price" required>
+                </div>
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number:</label>
+                    <input type="tel" id="phoneNumber" placeholder="Enter phone number" required>
+                </div>
+                <div class="form-group full-width">
+                    <button class="btn" onclick="addUser()">Add User</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-filter">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search users..." oninput="filterUsers()">
+            </div>
+            <div class="filter-select">
+                <select id="statusFilter" onchange="filterUsers()">
+                    <option value="all">All Statuses</option>
+                    <option value="complete">Completed Only</option>
+                    <option value="incomplete">In Progress Only</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="usersContainer" class="users-grid"></div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+        <script src="js/user.js"></script>
+        <script src="js/Analytics.js"></script>
+        <script src="js/config.js"></script>
+        <script src="js/server.js"></script>
+        <script src="js/backup.js"></script>
+        <script src="json/packege.json"></script>
+        <script src="js/init-database.js"></script>
+
+</body>
+</html>
